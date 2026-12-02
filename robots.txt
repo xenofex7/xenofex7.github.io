@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://xenofex7.github.io/tally-court-website/sitemap.xml
 Sitemap: https://xenofex7.github.io/upnext/sitemap.xml
+Sitemap: https://xenofex7.github.io/solar-tracker/sitemap.xml

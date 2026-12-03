@@ -3,14 +3,16 @@ import json
 import os
 import re
 import urllib.request
+from calendar import monthrange
 from collections import Counter
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 API = "https://api.github.com"
 INDEX = Path(__file__).resolve().parent.parent / "index.html"
 NON_CODE = {"HTML", "CSS", "SCSS", "Shell", "Dockerfile", "Makefile"}
 SHOWN_LANGUAGES = 5
+PERIOD_MONTHS = 9
 
 
 def request(url, body=None):
@@ -26,9 +28,17 @@ def request(url, body=None):
         return json.load(res), res.headers.get("Link", "")
 
 
+def months_ago(moment, months):
+    year, month = divmod(moment.year * 12 + moment.month - 1 - months, 12)
+    month += 1
+    return moment.replace(year=year, month=month, day=min(moment.day, monthrange(year, month)[1]))
+
+
 def contribution_days():
-    query = "{ viewer { contributionsCollection { totalCommitContributions contributionCalendar { weeks { contributionDays { contributionCount weekday } } } } } }"
-    data, _ = request(f"{API}/graphql", {"query": query})
+    query = "query($from: DateTime!, $to: DateTime!) { viewer { contributionsCollection(from: $from, to: $to) { totalCommitContributions contributionCalendar { weeks { contributionDays { contributionCount weekday } } } } } }"
+    now = datetime.now(timezone.utc)
+    period = {"from": months_ago(now, PERIOD_MONTHS).isoformat(), "to": now.isoformat()}
+    data, _ = request(f"{API}/graphql", {"query": query, "variables": period})
     collection = data["data"]["viewer"]["contributionsCollection"]
     days = [d for w in collection["contributionCalendar"]["weeks"] for d in w["contributionDays"]]
     return collection["totalCommitContributions"], days
@@ -78,7 +88,7 @@ def render(commits, days, repo_count, shown, other):
         f'          <li class="lang-{i}">{lang} <b>{p}%</b></li>' for i, (lang, p) in enumerate(segments)
     )
     return f"""      <div class="stats">
-        <div class="stat"><div class="stat-value gradient">{swiss(commits)}</div><div class="stat-label">commits in the last 12 months</div></div>
+        <div class="stat"><div class="stat-value gradient">{swiss(commits)}</div><div class="stat-label">commits in the last {PERIOD_MONTHS} months</div></div>
         <div class="stat"><div class="stat-value gradient">{per_day}</div><div class="stat-label">commits per active day</div></div>
         <div class="stat"><div class="stat-value gradient">{len(active)}</div><div class="stat-label">active days, {weekday_share}% on weekdays</div></div>
         <div class="stat"><div class="stat-value gradient">{longest_streak(days)}</div><div class="stat-label">days longest streak</div></div>

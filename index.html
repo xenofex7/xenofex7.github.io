@@ -105,6 +105,13 @@
     .stack-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
     .stack-legend li { display: flex; align-items: center; gap: 8px; }
     .stack-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+    .stack-bar span { background: var(--c); }
+    .lang-0 { --c: #818cf8; }
+    .lang-1 { --c: #a855f7; }
+    .lang-2 { --c: #ec4899; }
+    .lang-3 { --c: #f59e0b; }
+    .lang-4 { --c: #f97316; }
+    .lang-5 { --c: rgba(255, 255, 255, 0.18); }
     .stack-legend b { color: var(--text); font-weight: 600; }
 
     .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 600; color: var(--violet); margin: 0 0 14px; }
@@ -193,25 +200,26 @@
         <span class="pill">No account</span>
         <span class="pill">No tracking</span>
       </div>
+      <!-- stats:start -->
       <div class="stats">
-        <div class="stat"><div class="stat-value gradient">9'774</div><div class="stat-label">commits in the last 12 months</div></div>
+        <div class="stat"><div class="stat-value gradient">9'779</div><div class="stat-label">commits in the last 12 months</div></div>
         <div class="stat"><div class="stat-value gradient">38</div><div class="stat-label">commits per active day</div></div>
         <div class="stat"><div class="stat-value gradient">260</div><div class="stat-label">active days, 86% on weekdays</div></div>
         <div class="stat"><div class="stat-value gradient">54</div><div class="stat-label">days longest streak</div></div>
       </div>
       <div class="stack">
         <div class="stack-head"><strong>Stack</strong><span>Languages across 44 repositories &middot; as of 03.12.2026</span></div>
-        <div class="stack-bar" aria-hidden="true"><span style="width: 54%; background: #818cf8"></span><span style="width: 15%; background: #a855f7"></span><span style="width: 8%; background: #ec4899"></span><span style="width: 5%; background: #f59e0b"></span><span style="width: 2%; background: #f97316"></span><span style="width: 1%; background: #22d3ee"></span><span style="width: 15%; background: rgba(255, 255, 255, 0.18)"></span></div>
+        <div class="stack-bar" aria-hidden="true"><span class="lang-0" style="width: 54%"></span><span class="lang-1" style="width: 15%"></span><span class="lang-2" style="width: 8%"></span><span class="lang-3" style="width: 5%"></span><span class="lang-4" style="width: 3%"></span><span class="lang-5" style="width: 15%"></span></div>
         <ul class="stack-legend">
-          <li style="--c: #818cf8">TypeScript <b>54%</b></li>
-          <li style="--c: #a855f7">Svelte <b>15%</b></li>
-          <li style="--c: #ec4899">Dart <b>8%</b></li>
-          <li style="--c: #f59e0b">Python <b>5%</b></li>
-          <li style="--c: #f97316">Swift <b>2%</b></li>
-          <li style="--c: #22d3ee">Go <b>1%</b></li>
-          <li style="--c: rgba(255, 255, 255, 0.18)">Other <b>15%</b></li>
+          <li class="lang-0">TypeScript <b>54%</b></li>
+          <li class="lang-1">Svelte <b>15%</b></li>
+          <li class="lang-2">Dart <b>8%</b></li>
+          <li class="lang-3">Python <b>5%</b></li>
+          <li class="lang-4">JavaScript <b>3%</b></li>
+          <li class="lang-5">Other <b>15%</b></li>
         </ul>
       </div>
+      <!-- stats:end -->
     </section>
 
     <section class="section" id="apps">

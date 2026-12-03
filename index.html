@@ -9,14 +9,17 @@
   <link rel="canonical" href="https://xenofex7.github.io/">
   <style>
     :root {
-      --bg: #0c0a1d;
-      --bg-raised: #15122e;
-      --line: rgba(255, 255, 255, 0.08);
-      --text: #eeedf8;
-      --muted: #a6a3c7;
-      --indigo: #6366f1;
-      --violet: #a855f7;
-      --pink: #ec4899;
+      --petrol-50: #e0f2f7;
+      --petrol-100: #9dd6e4;
+      --petrol-200: #5bbcd2;
+      --petrol-400: #0d8fb1;
+      --petrol-600: #086480;
+      --bg: #032e3a;
+      --bg-raised: rgba(255, 255, 255, 0.05);
+      --bg-hover: rgba(255, 255, 255, 0.08);
+      --line: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.68);
       --radius: 18px;
       --max: 1120px;
       color-scheme: dark;
@@ -33,14 +36,14 @@
       overflow-x: hidden;
     }
 
-    a { color: #c4b5fd; text-decoration: none; }
+    a { color: var(--petrol-100); text-decoration: none; }
     a:hover { color: #fff; }
 
     .nav {
       position: sticky;
       top: 0;
       z-index: 10;
-      background: rgba(12, 10, 29, 0.8);
+      background: rgba(3, 46, 58, 0.8);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
@@ -70,8 +73,8 @@
       inset: -80px 0 auto;
       height: 560px;
       background:
-        radial-gradient(ellipse 50% 60% at 30% 40%, rgba(99, 102, 241, 0.35), transparent 70%),
-        radial-gradient(ellipse 45% 55% at 72% 35%, rgba(168, 85, 247, 0.28), transparent 70%);
+        radial-gradient(ellipse 50% 60% at 30% 40%, rgba(13, 143, 177, 0.4), transparent 70%),
+        radial-gradient(ellipse 45% 55% at 72% 35%, rgba(91, 188, 210, 0.22), transparent 70%);
       filter: blur(20px);
       z-index: -1;
     }
@@ -82,16 +85,13 @@
     h3 { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
 
     .gradient {
-      background: linear-gradient(100deg, #818cf8 0%, var(--violet) 50%, var(--pink) 100%);
+      background: linear-gradient(100deg, var(--petrol-50) 0%, var(--petrol-100) 45%, var(--petrol-200) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
     .lead { font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 640px; margin: 24px auto 0; }
-
-    .pills { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
-    .pill { padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); font-size: 14px; }
 
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 64px; text-align: left; }
     .stat { background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
@@ -106,15 +106,15 @@
     .stack-legend li { display: flex; align-items: center; gap: 8px; }
     .stack-legend li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
     .stack-bar span { background: var(--c); }
-    .lang-0 { --c: #818cf8; }
-    .lang-1 { --c: #a855f7; }
-    .lang-2 { --c: #ec4899; }
-    .lang-3 { --c: #f59e0b; }
-    .lang-4 { --c: #f97316; }
+    .lang-0 { --c: var(--petrol-200); }
+    .lang-1 { --c: var(--petrol-100); }
+    .lang-2 { --c: var(--petrol-400); }
+    .lang-3 { --c: var(--petrol-50); }
+    .lang-4 { --c: var(--petrol-600); }
     .lang-5 { --c: rgba(255, 255, 255, 0.18); }
     .stack-legend b { color: var(--text); font-weight: 600; }
 
-    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 600; color: var(--violet); margin: 0 0 14px; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.14em; font-size: 13px; font-weight: 600; color: var(--petrol-200); margin: 0 0 14px; }
 
     .section-head { text-align: center; max-width: 680px; margin: 0 auto 56px; }
 
@@ -131,7 +131,7 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .card:hover { color: var(--text); border-color: rgba(168, 85, 247, 0.45); background: #1a1638; }
+    .card:hover { color: var(--text); border-color: rgba(91, 188, 210, 0.5); background: var(--bg-hover); }
 
     .card-icon {
       width: 56px;
@@ -139,12 +139,12 @@
       border-radius: 14px;
       margin-bottom: 20px;
       object-fit: contain;
-      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.25);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     }
 
-    .card-tag { font-size: 13px; color: var(--violet); font-weight: 600; margin-top: 6px; }
+    .card-tag { font-size: 13px; color: var(--petrol-200); font-weight: 600; margin-top: 6px; }
     .card p { color: var(--muted); font-size: 15.5px; margin: 12px 0 0; flex: 1; }
-    .card-link { margin-top: 20px; font-size: 15px; color: #c4b5fd; }
+    .card-link { margin-top: 20px; font-size: 15px; color: var(--petrol-100); }
     .card:hover .card-link { color: #fff; }
 
     .footer { border-top: 1px solid var(--line); margin-top: 32px; }
@@ -194,12 +194,6 @@
     <section class="section hero">
       <h1>Small apps,<br><span class="gradient">built to last.</span></h1>
       <p class="lead">Free and open source tools for the Mac, Apple Watch, the browser, Home Assistant and your own server. Made for daily use, without accounts or tracking.</p>
-      <div class="pills">
-        <span class="pill">Free</span>
-        <span class="pill">Open source</span>
-        <span class="pill">No account</span>
-        <span class="pill">No tracking</span>
-      </div>
       <!-- stats:start -->
       <div class="stats">
         <div class="stat"><div class="stat-value gradient">9'779</div><div class="stat-label">commits in the last 12 months</div></div>

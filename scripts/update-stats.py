@@ -9,7 +9,9 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 API = "https://api.github.com"
-INDEX = Path(__file__).resolve().parent.parent / "index.html"
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+ICONS = ROOT / "icons"
 NON_CODE = {"HTML", "CSS", "SCSS", "Shell", "Dockerfile", "Makefile"}
 SHOWN_LANGUAGES = 5
 PERIOD_MONTHS = 9
@@ -77,6 +79,13 @@ def swiss(n):
     return f"{n:,}".replace(",", "'")
 
 
+def legend_marker(lang):
+    icon = ICONS / f"{lang.lower()}.svg"
+    if not icon.exists():
+        return '<span class="dot"></span>'
+    return icon.read_text().strip().replace("<svg ", '<svg aria-hidden="true" ', 1)
+
+
 def render(commits, days, repo_count, shown, other):
     active = [d for d in days if d["contributionCount"]]
     total = sum(d["contributionCount"] for d in days)
@@ -85,7 +94,7 @@ def render(commits, days, repo_count, shown, other):
     segments = shown + [("Other", other)]
     bar = "".join(f'<span class="lang-{i}" style="width: {p}%"></span>' for i, (_, p) in enumerate(segments))
     legend = "\n".join(
-        f'          <li class="lang-{i}">{lang} <b>{p}%</b></li>' for i, (lang, p) in enumerate(segments)
+        f'          <li class="lang-{i}">{legend_marker(lang)}{lang} <b>{p}%</b></li>' for i, (lang, p) in enumerate(segments)
     )
     return f"""      <div class="stats">
         <div class="stat"><div class="stat-value gradient">{swiss(commits)}</div><div class="stat-label">commits in the last {PERIOD_MONTHS} months</div></div>
